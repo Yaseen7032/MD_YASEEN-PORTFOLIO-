@@ -1,0 +1,712 @@
+:root {
+    --bg-dark: #0d0106;
+    --accent-pink: #ff2d75;
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+body {
+    background: radial-gradient(circle at 50% -20%, #4a0823 0%, #0d0106 100%);
+    color: #fff;
+    height: 100vh;
+    overflow: hidden; /* Lock viewport for SPA feel */
+}
+
+
+.glass-nav { /* Nav Partition (Screenshot 2) */
+    position: fixed;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    padding: 10px 30px;
+    border-radius: 100px;
+    z-index: 1000;
+}
+
+.nav-item { /* Home, About, Projects, Services, Contact */
+    padding: 8px 18px;
+    font-size: 14px;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav-item.active { /* Shapes and colors for Nav Item */
+    opacity: 1;
+    color: var(--accent-pink);
+    border-radius: 50px;
+    background: rgba(255, 45, 117, 0.1); /* Optional: subtle background */
+    box-shadow: 0 0 10px 5px rgba(255, 45, 118, 0.527); /* Optional: subtle background */
+    transition: color 0.3s, background 0.3s; /* Smooth transition */
+}
+
+
+.section {  /* Content Frame & Animations */
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100vh;
+    padding: 130px 10% 50px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(30px);
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.section.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.main-title {
+  white-space: nowrap; /* Keeps everything in one line (hi im md yaseen)*/
+  font-size: 4.5rem;
+  font-weight: 700;
+}
+
+.glow-text { /* Pink glow for name */
+  color: var(--accent-pink);
+  text-shadow: 0 0 20px rgba(255, 45, 117, 0.5);
+  white-space: nowrap;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+
+.typing-effect {  /* Typing effect for name */
+  border-right: 2px solid var(--accent-pink);
+  animation: typing 2s steps(10, end), blink-caret 0.7s step-end infinite;
+  overflow: hidden;
+  display: inline-block;
+  width: 0;
+}
+
+@keyframes typing {
+  from { width: 0 }
+  to { width: 10ch }
+}
+
+@keyframes blink-caret {
+  from, to { border-color: transparent }
+  50% { border-color: var(--accent-pink); }
+}
+
+
+.hero-layout {  /* Hero Layout Partition */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+    gap: 50px;
+}
+
+.hero-text {
+    flex: 1;
+    max-width: 600px;
+}
+
+/* Status Badge ( Home page carrier objective style) */
+.status-badge {
+    background: rgba(250, 250, 250, 0.08);
+    border: 1px solid var(--glass-border);
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    color: var(--accent-pink);
+    display: inline-block;
+    margin-bottom: 20px;
+}
+
+.sub-title {
+    font-size: 2rem;
+    color: #fff;
+    margin-bottom: 20px;
+}
+
+.description {
+    color: #bbb;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    font-size: 1rem;
+}
+
+/* Based in india and Available Row */
+.location-status {
+    display: flex;
+    gap: 25px;
+    margin-bottom: 40px;
+    color: #eee;
+    font-size: 0.9rem;
+}
+
+.location-status i {
+    color: var(--accent-pink);
+    margin-right: 8px;
+}
+
+/* Hero Image Card & Vertical Handle */
+.hero-image {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.image-card {  /* Hero image shape Blob */
+position: relative;
+    width: 400px;
+    height: 400px;
+    overflow: hidden;
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    animation: blob 8s ease-in-out infinite;
+    box-shadow: 0 0 40px rgba(255, 45, 118, 0.872);
+}
+
+@keyframes blob {
+    0% {
+        border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    }
+    50% {
+        border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
+    }
+    100% {
+        border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    }
+}
+
+.image-card img { /* Hero image ratio */
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+
+/* Specific Vertical Watermark for home */
+.vertical-tag-home {
+    position: absolute;
+    right: -150px;
+    top: 50%;
+    transform: translateY(-50%) rotate(90deg);
+    font-size: 4rem;
+    font-weight: 900;
+    color: rgba(255, 255, 255, 0.055);
+    white-space: nowrap;
+}
+
+
+
+/* Buttons (Hire me and Download  */
+.hero-btns {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+
+.btn-pink { /* Buttons style (Hire me and Download)  */
+    background: var(--accent-pink);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(255, 45, 117, 0.4);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid var(--glass-border);
+    color: white;
+    padding: 12px 30px;
+    border-radius: 50px;
+    cursor: pointer;
+}
+
+
+/* Social Icons Partition for Home Page*/
+.social-icons {
+  display: flex;
+  gap: 15px; /* Increase this value for more space */
+  align-items: center;
+  font-size: 2rem; /* Optional: adjust icon size */
+}
+
+.social-icons i.bxl-github {
+  color: #ffffff; /* GitHub dark */
+}
+
+.social-icons i.bxl-linkedin-square {
+  color: #0077b5; /* LinkedIn blue */
+}
+
+.social-icons i.bxl-instagram {
+  color: #E1306C; /* Instagram pink */
+}
+
+/* End of Home page style */
+
+/* --- UPDATED ABOUT SECTION ONLY --- */
+
+.about-container {
+    display: center;
+    justify-content: space-between;
+    align-items: flex-start; /* Changed to center for better vertical alignment */
+    padding: 10px 10% 50px;
+    gap: 80px;
+}
+
+.about-text-content {
+    flex: 1;
+    max-width: 800px;
+}
+
+.about-title {  /* About Me Title */
+    font-size: 3rem; /* Slightly larger for impact */
+    font-weight: 800;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.about-text-content p { /* About Me Content */
+    color: #cccccc;
+    line-height: 1.6;
+    margin-bottom: 18px;
+    font-size: 1.1rem;
+}
+
+.skill-lead {
+    font-weight: 700;
+    color: #fff;
+    margin-top: 35px;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+.skill-list {
+    list-style: none;
+    padding: 0;
+}
+
+.skill-list li {
+    margin-bottom: 15px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    color: #ddd;
+    line-height: 1.5;
+}
+
+.pink-hash {
+    color: var(--accent-pink);
+    font-weight: 900;
+    font-size: 1.2rem;
+}
+
+/* Specific Vertical Watermark for about */
+.vertical-tag-about {
+    position: absolute;
+    right: -150px;
+    top: 50%;
+    transform: translateY(-50%) rotate(90deg);
+    font-size: 4rem;
+    font-weight: 900;
+    color: rgba(255, 255, 255, 0.055);
+    white-space: nowrap;
+}
+
+/* --- END OF ABOUT SECTION UPDATE --- */
+
+
+/* Projects Section Partitions */
+.projects-container { /* Projects text Section */
+    text-align: center;
+    max-width: 12000px;
+    margin: 0 auto;
+
+}
+
+.section-header { /* Projects Title */
+    font-size: 2.5rem;
+    margin-bottom: 0.8px;
+}
+
+.section-subtitle {  /* Projects text color and style */
+    color: #a0a0a0;
+    max-width: 700px;
+    margin: 0 auto 50px;
+    font-size: 0.9rem;
+    line-height: 1.3;
+}
+
+/* Three-Column Grid */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+/* Project Card Frame */
+.project-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 45, 118, 0.324);
+    border-radius: 25px;
+    padding: 5% 18px 8px;
+    text-align: left;
+    transition: transform 0.3s ease;
+}
+
+.project-card:hover {
+    box-shadow: 0 8px 24px rgba(255, 45, 118, 0.518), 0 0 10px 5px rgba(255, 45, 118, 0.363);
+    transform: translateY(-8px) scale(1.03);
+    z-index: 2;
+    border: 0 0 10px 5px rgba(255, 45, 118, 0.434);
+    /* add any other highlight styles you want */
+}
+
+.card-image {
+    width: 100%;
+    height: 180px;
+    background: #1a1a1a;
+    border-radius: 15px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.project-card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+}
+
+.project-card p {
+    font-size: 0.85rem;
+    color: #bbb;
+    margin-bottom: 5px;
+    line-height: 1.5;
+}
+
+/* Tag Partition (Html, CSS, JS) */
+.tag-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.tag-row span { /* Tag Pill Style (html, css....*/
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    color: #ddd;
+}
+
+/* Button Partition (github, livecode)*/
+.card-actions {
+    display: flex;
+    gap: 30px;
+}
+
+.card-actions button { /* Github and Live buttons style */
+    flex: 5;
+    padding: 10px;
+    border-radius: 25px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-github {/* Github button color style */
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+.btn-github:hover {
+    box-shadow: 0 8px 24px rgba(255, 45, 118, 0.518), 0 0 10px 5px rgba(255, 45, 118, 0.363);
+    transform: translateY(-8px) scale(1.03);
+    z-index: 2;
+    border: 0 0 10px 5px rgba(255, 45, 118, 0.539);/* add any other highlight styles you want */
+}
+
+.btn-live {/* Live button color style */
+    background: #ff2d75;
+    border: none;
+    color: white;
+    box-shadow: 0 5px 15px rgba(255, 45, 117, 0.3);
+}
+
+.btn-live:hover {
+    box-shadow: 0 8px 24px rgba(255, 45, 118, 0.518), 0 0 10px 5px rgba(255, 45, 118, 0.363);
+    transform: translateY(-8px) scale(1.03);
+    z-index: 2;
+    border: 0 0 10px 5px rgba(255, 45, 118, 0.539);/* add any other highlight styles you want */
+}
+
+/* Specific Vertical Watermark for projects */
+.vertical-tag-projects {
+    position: absolute;
+    right: -150px;
+    top: 50%;
+    transform: translateY(-50%) rotate(90deg);
+    font-size: 4rem;
+    font-weight: 900;
+    color: rgba(255, 255, 255, 0.055);
+    white-space: nowrap;
+}
+
+/* Services Card Frame */
+/* Services Section Layout */
+#services {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-top: 140px;
+}
+
+.services-main-title { /* Services Title */
+    font-size: 2.2rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+}
+
+.title-underline {
+    width: 60px;
+    height: 3px;
+    background:transparent;
+    margin: 0 auto 50px;
+    border-radius: 10px;
+}
+
+/* Three Vertical Partitions */
+.services-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    width: 100%;
+    max-width: 1200px;
+}
+
+/* Individual Glass Card Format */
+.service-glass-card {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%);
+    border: 1px solid rgba(255, 45, 118, 0.324);
+    border-radius: 40px;
+    padding: 30px 60px;
+    text-align: center;
+    transition: 0.4s ease;
+}
+
+.service-glass-card:hover {
+    box-shadow: 0 8px 24px rgba(255, 45, 118, 0.518), 0 0 10px 5px rgba(255, 45, 118, 0.363);
+    transform: translateY(-8px) scale(1.03);
+    z-index: 2;
+    border: 0 0 10px 5px rgba(255, 45, 118, 0.539);
+    /* add any other highlight styles you want */
+}
+
+/* Pink Icon Circle */
+.service-icon-circle {
+    width: 80px;
+    height: 80px;
+    background: #ff2d75;
+    border-radius: 50%;
+    margin: 0 auto 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 35px;
+    box-shadow: 0 0 30px rgba(255, 45, 117, 0.5);
+}
+
+.service-name { /* Service Title */
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.service-desc { /* Service description text */
+    color: #cccccc;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+/* Tag Pill Layout */
+.service-tags {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.tag-pill {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    color: #e0e0e0;
+    width: fit-content;
+}
+
+/* Specific Vertical Watermark for services */
+.vertical-tag-services {
+    position: absolute;
+    right: -150px;
+    top: 50%;
+    transform: translateY(-50%) rotate(90deg);
+    font-size: 4rem;
+    font-weight: 900;
+    color: rgba(255, 255, 255, 0.055);
+    white-space: nowrap;
+}
+
+
+/*------------ Contact Section Partitions ------------*/
+.contact-frame {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 50px;
+    padding: 80px 10% 50px;
+}
+
+.contact-info {
+    flex: 1;
+    max-width: 450px;
+}
+
+.contact-title { /* Contact Title */
+    font-size: 2.2rem;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.contact-subtitle { /* Contact Subtitle */
+    color: #bbb;
+    line-height: 1.6;
+    margin-bottom: 40px;
+    font-size: 0.95rem;
+}
+
+/* Info Row Styling */
+.info-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    font-size: 1rem;
+}
+
+.pink-icon { /* Pink icons for location, email, phone */
+    color: #ff2d75;
+    font-size: 22px;
+}
+
+/* Social Circles Partition */
+.social-circles {
+    display: flex;
+    gap: 15px;
+    margin-top: 40px;
+}
+
+.circle-btn {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.circle-btn:hover {
+    background:transparent;
+    box-shadow: 0 0 15px rgba(255, 45, 117, 0.4);
+    transform: translateY(-8px) scale(1.03);
+    z-index: 2;
+}
+
+/* Form Partition Styling */
+.contact-form-partition {
+    position: relative;
+    flex: 1;
+}
+
+.glass-input-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.258);
+    padding: 40px;
+    border-radius: 30px;
+    backdrop-filter: blur(10px);
+}
+
+.input-group input, 
+.input-group textarea {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 15px;
+    color: white;
+    margin-bottom: 20px;
+    outline: none;
+    font-size: 0.9rem;
+}
+
+.btn-send {
+    background: #ff2d75;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 5px 15px rgba(255, 45, 117, 0.2);
+}
+
+.btn-send:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 20px rgba(255, 45, 117, 0.4);
+    transform: translateY(-8px) scale(1.03);
+    z-index: 2;
+}
+
+/* Specific Vertical Watermark for contact */
+.vertical-tag-contact {
+    position: absolute;
+    right: -100px;
+    top: 50%;
+    transform: translateY(-50%) rotate(90deg);
+    font-size: 4rem;
+    font-weight: 900;
+    color: rgba(255, 255, 255, 0.055);
+    white-space: nowrap;
+}
+
+
+
