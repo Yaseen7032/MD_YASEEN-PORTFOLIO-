@@ -650,6 +650,31 @@ position: relative;
     z-index: 2;
 }
 
+/* Contact Social Buttons */
+.circle-btn .bxl-github {
+    color: #ffffff; /* GitHub dark */
+    transition: color 0.2s;
+}
+.circle-btn .bxl-github:hover {
+    color: #ffffff; /* GitHub purple accent */
+}
+
+.circle-btn .bxl-linkedin {
+    color: #0b84c6; /* LinkedIn blue */
+    transition: color 0.2s;
+}
+.circle-btn .bxl-linkedin:hover {
+    color: #0b84c6; /* LinkedIn dark blue */
+}
+
+.circle-btn .bxl-whatsapp {
+    color: #25d366; /* WhatsApp green */
+    transition: color 0.2s;
+}
+.circle-btn .bxl-whatsapp:hover {
+    color: #25d366; /* WhatsApp dark green */
+}
+
 /* Form Partition Styling */
 .contact-form-partition {
     position: relative;
